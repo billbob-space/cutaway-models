@@ -1,0 +1,18 @@
+# Chaque jour : les fichiers des modèles sont-ils encore à leur adresse ? Un échec envoie un e-mail au propriétaire du dépôt.
+# GitHub suspend ce programme après 60 jours sans activité dans un dépôt public : il prévient par e-mail, un clic le relance.
+name: adresses
+on:
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  adresses:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1
+        with:
+          persist-credentials: false
+      - run: python3 adresses.py liste.json

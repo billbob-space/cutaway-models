@@ -1,0 +1,440 @@
+{
+  "format": 1,
+  "nom": "Cutaway",
+  "date": "2026-12-30",
+  "separations": {
+    "mega53": {
+      "nom": "MVSep 53 pistes",
+      "recette": "seul",
+      "poids": [
+        "mega53"
+      ],
+      "usages": [
+        {
+          "piste": "guitares",
+          "sorties": [
+            "guitar"
+          ]
+        },
+        {
+          "piste": "voix",
+          "sorties": [
+            "vocal"
+          ]
+        },
+        {
+          "piste": "basse",
+          "sorties": [
+            "bass"
+          ]
+        }
+      ]
+    },
+    "mega53_guitar": {
+      "nom": "MVSep 53 · guitare",
+      "recette": "seul",
+      "poids": [
+        "mega53_guitar"
+      ],
+      "usages": [
+        {
+          "piste": "guitares",
+          "sorties": [
+            "guitar"
+          ]
+        }
+      ]
+    },
+    "mega53_electric_guitar": {
+      "nom": "MVSep 53 · guitare électrique",
+      "recette": "seul",
+      "poids": [
+        "mega53_electric_guitar"
+      ],
+      "usages": [
+        {
+          "piste": "guitares",
+          "sorties": [
+            "electric-guitar"
+          ]
+        }
+      ]
+    },
+    "mega53_basse": {
+      "nom": "MVSep 53 · basse seule",
+      "recette": "seul",
+      "poids": [
+        "mega53_basse"
+      ],
+      "usages": [
+        {
+          "piste": "basse",
+          "sorties": [
+            "bass"
+          ]
+        }
+      ]
+    },
+    "moy_scnet_mdx23c_basse": {
+      "nom": "SCNet + MDX23C (moyenne)",
+      "recette": "moyenne",
+      "poids": [
+        "scnet_large_starrytong",
+        "mdx23c"
+      ],
+      "usages": [
+        {
+          "piste": "basse",
+          "sorties": [
+            "bass"
+          ]
+        }
+      ]
+    },
+    "scnet_small_starrytong": {
+      "nom": "SCNet Small",
+      "recette": "seul",
+      "poids": [
+        "scnet_small_starrytong"
+      ],
+      "usages": [
+        {
+          "piste": "basse",
+          "sorties": [
+            "bass"
+          ]
+        }
+      ]
+    },
+    "scnet_roformer": {
+      "nom": "SCNet Roformer",
+      "recette": "seul",
+      "poids": [
+        "scnet_roformer"
+      ],
+      "usages": [
+        {
+          "piste": "basse",
+          "sorties": [
+            "bass"
+          ]
+        }
+      ]
+    },
+    "bs_conformer_medium": {
+      "nom": "BS Conformer",
+      "recette": "seul",
+      "poids": [
+        "bs_conformer_medium"
+      ],
+      "usages": [
+        {
+          "piste": "batterie",
+          "sorties": [
+            "drums"
+          ]
+        }
+      ]
+    }
+  },
+  "poids": {
+    "mega53": {
+      "nom": "MVSep 53 pistes",
+      "auteurs": [
+        "ZFTurbo"
+      ],
+      "famille": "bs_roformer",
+      "statut": "sur",
+      "licence": {
+        "nom": "MIT",
+        "portee": "poids",
+        "ecrite_par": "ZFTurbo",
+        "preuve": "https://github.com/ZFTurbo/Music-Source-Separation-Training/issues/245#issuecomment-5834608838",
+        "relevee_le": "2026-12-30",
+        "citation": "I have released the model weights for 53-stem model under the MIT License."
+      },
+      "fichiers": [
+        {
+          "chemin": "mvsep_mega_model_bs_roformer_53_stems.yaml",
+          "url": "https://github.com/ZFTurbo/Music-Source-Separation-Training/releases/download/v1.0.21/mvsep_mega_model_bs_roformer_53_stems.yaml",
+          "sha256": "7e198062a251587088adb91215a4f44ab59e67bd62fcc805cf54d6e7dfc51103",
+          "taille": 4184
+        },
+        {
+          "chemin": "mvsep_mega_model_bs_roformer_53_stems_v1.ckpt",
+          "url": "https://github.com/ZFTurbo/Music-Source-Separation-Training/releases/download/v1.0.21/mvsep_mega_model_bs_roformer_53_stems_v1.ckpt",
+          "sha256": "c62820893bbf86d4e734f966bd142d9157cfc8bb8e79e9d8f9ea553f3ff3519f",
+          "taille": 1368919887
+        }
+      ]
+    },
+    "mega53_guitar": {
+      "nom": "MVSep 53 · guitare",
+      "auteurs": [
+        "ZFTurbo",
+        "noblebarkrr (extraction)"
+      ],
+      "famille": "bs_roformer",
+      "statut": "gris",
+      "licence": {
+        "nom": "MIT",
+        "portee": "modele_origine",
+        "ecrite_par": "ZFTurbo",
+        "preuve": "https://github.com/ZFTurbo/Music-Source-Separation-Training/issues/245#issuecomment-5834608838",
+        "relevee_le": "2026-12-30",
+        "citation": "I have released the model weights for 53-stem model under the MIT License."
+      },
+      "reserve": {
+        "fr": "Fichier extrait du modèle à 53 pistes par un tiers, qui n'écrit pas de licence. La licence citée est celle du modèle d'origine.",
+        "en": "File extracted from the 53-stem model by a third party, who states no licence. The licence quoted is that of the original model."
+      },
+      "fichiers": [
+        {
+          "chemin": "banc/mega53_guitar__bs_mega_53stem_guitar_mvsep_config.yaml",
+          "url": "https://huggingface.co/noblebarkrr/BS-Roformer-MVSep-Mega-53-stems/resolve/0677941f9cdfd891a6bc3336229244e197035327/v1/bs_mega_53stem_guitar_mvsep_config.yaml",
+          "sha256": "75467ff7bcc2376d248b364d2320be867c1493383d8ab3aa50be147029ce2641",
+          "taille": 1566
+        },
+        {
+          "chemin": "banc/mega53_guitar__bs_mega_53stem_guitar_mvsep.ckpt",
+          "url": "https://huggingface.co/noblebarkrr/BS-Roformer-MVSep-Mega-53-stems/resolve/0677941f9cdfd891a6bc3336229244e197035327/v1/bs_mega_53stem_guitar_mvsep.ckpt",
+          "sha256": "9e4524d60cc7eb01eae4048ecda6e3fbf9a9a404e12838f4ed58b8dfb733762d",
+          "taille": 77617693
+        }
+      ]
+    },
+    "mega53_electric_guitar": {
+      "nom": "MVSep 53 · guitare électrique",
+      "auteurs": [
+        "ZFTurbo",
+        "noblebarkrr (extraction)"
+      ],
+      "famille": "bs_roformer",
+      "statut": "gris",
+      "licence": {
+        "nom": "MIT",
+        "portee": "modele_origine",
+        "ecrite_par": "ZFTurbo",
+        "preuve": "https://github.com/ZFTurbo/Music-Source-Separation-Training/issues/245#issuecomment-5834608838",
+        "relevee_le": "2026-12-30",
+        "citation": "I have released the model weights for 53-stem model under the MIT License."
+      },
+      "reserve": {
+        "fr": "Fichier extrait du modèle à 53 pistes par un tiers, qui n'écrit pas de licence. La licence citée est celle du modèle d'origine.",
+        "en": "File extracted from the 53-stem model by a third party, who states no licence. The licence quoted is that of the original model."
+      },
+      "fichiers": [
+        {
+          "chemin": "banc/mega53_electric_guitar__bs_mega_53stem_electric-guitar_mvsep_config.yaml",
+          "url": "https://huggingface.co/noblebarkrr/BS-Roformer-MVSep-Mega-53-stems/resolve/0677941f9cdfd891a6bc3336229244e197035327/v1/bs_mega_53stem_electric-guitar_mvsep_config.yaml",
+          "sha256": "e89d0646a99f08e99e56d71de22b5accee2628fd11a91928ad556fc7b8617ecb",
+          "taille": 1584
+        },
+        {
+          "chemin": "banc/mega53_electric_guitar__bs_mega_53stem_electric-guitar_mvsep.ckpt",
+          "url": "https://huggingface.co/noblebarkrr/BS-Roformer-MVSep-Mega-53-stems/resolve/0677941f9cdfd891a6bc3336229244e197035327/v1/bs_mega_53stem_electric-guitar_mvsep.ckpt",
+          "sha256": "cd506bfce9474f91a31001967f2c4935ce4e67f643da3df20d04058da927c553",
+          "taille": 77624038
+        }
+      ]
+    },
+    "mega53_basse": {
+      "nom": "MVSep 53 · basse seule",
+      "auteurs": [
+        "ZFTurbo",
+        "noblebarkrr (extraction)"
+      ],
+      "famille": "bs_roformer",
+      "statut": "gris",
+      "licence": {
+        "nom": "MIT",
+        "portee": "modele_origine",
+        "ecrite_par": "ZFTurbo",
+        "preuve": "https://github.com/ZFTurbo/Music-Source-Separation-Training/issues/245#issuecomment-5834608838",
+        "relevee_le": "2026-12-30",
+        "citation": "I have released the model weights for 53-stem model under the MIT License."
+      },
+      "reserve": {
+        "fr": "Fichier extrait du modèle à 53 pistes par un tiers, qui n'écrit pas de licence. La licence citée est celle du modèle d'origine.",
+        "en": "File extracted from the 53-stem model by a third party, who states no licence. The licence quoted is that of the original model."
+      },
+      "fichiers": [
+        {
+          "chemin": "banc/mega53_basse__bs_mega_53stem_bass_mvsep_config.yaml",
+          "url": "https://huggingface.co/noblebarkrr/BS-Roformer-MVSep-Mega-53-stems/resolve/0677941f9cdfd891a6bc3336229244e197035327/v1/bs_mega_53stem_bass_mvsep_config.yaml",
+          "sha256": "f97022b5ed31120970b0ba9ace2ec2606159d4612b877345b1dc109a82434e20",
+          "taille": 1562
+        },
+        {
+          "chemin": "banc/mega53_basse__bs_mega_53stem_bass_mvsep.ckpt",
+          "url": "https://huggingface.co/noblebarkrr/BS-Roformer-MVSep-Mega-53-stems/resolve/0677941f9cdfd891a6bc3336229244e197035327/v1/bs_mega_53stem_bass_mvsep.ckpt",
+          "sha256": "b17600dd1c2027a72ab34180ff6191d3bdeb786db9fbb13c58337c33fc10163c",
+          "taille": 77616219
+        }
+      ]
+    },
+    "scnet_large_starrytong": {
+      "nom": "SCNet Large",
+      "auteurs": [
+        "starrytong"
+      ],
+      "famille": "scnet",
+      "statut": "gris",
+      "licence": {
+        "nom": "MIT",
+        "portee": "code",
+        "ecrite_par": "starrytong",
+        "preuve": "https://github.com/starrytong/SCNet/blob/main/LICENSE",
+        "relevee_le": "2026-12-30"
+      },
+      "reserve": {
+        "fr": "L'auteur a mis son code sous licence MIT, sans rien préciser pour les poids.",
+        "en": "The author released the code under the MIT licence and says nothing about the weights."
+      },
+      "fichiers": [
+        {
+          "chemin": "banc/scnet_large_starrytong__config_musdb18_scnet_large_starrytong.yaml",
+          "url": "https://github.com/ZFTurbo/Music-Source-Separation-Training/releases/download/v1.0.9/config_musdb18_scnet_large_starrytong.yaml",
+          "sha256": "3efa43af7c50d4a6e1105d2599d2d6a31c8012ee99eaad9a7e80e057945d44ee",
+          "taille": 1955
+        },
+        {
+          "chemin": "banc/scnet_large_starrytong__SCNet-large_starrytong_fixed.ckpt",
+          "url": "https://github.com/ZFTurbo/Music-Source-Separation-Training/releases/download/v1.0.9/SCNet-large_starrytong_fixed.ckpt",
+          "sha256": "65900dfa07d6b6e5d784c0f143920200a4bd281d6e78a806c549d0b912d5885e",
+          "taille": 168852258
+        }
+      ]
+    },
+    "scnet_small_starrytong": {
+      "nom": "SCNet Small",
+      "auteurs": [
+        "starrytong"
+      ],
+      "famille": "scnet",
+      "statut": "gris",
+      "licence": {
+        "nom": "MIT",
+        "portee": "code",
+        "ecrite_par": "starrytong",
+        "preuve": "https://github.com/starrytong/SCNet/blob/main/LICENSE",
+        "relevee_le": "2026-12-30"
+      },
+      "reserve": {
+        "fr": "L'auteur a mis son code sous licence MIT, sans rien préciser pour les poids.",
+        "en": "The author released the code under the MIT licence and says nothing about the weights."
+      },
+      "fichiers": [
+        {
+          "chemin": "banc/scnet_small_starrytong__config_musdb18_scnet.yaml",
+          "url": "https://github.com/ZFTurbo/Music-Source-Separation-Training/releases/download/v.1.0.6/config_musdb18_scnet.yaml",
+          "sha256": "19103def86d549701f824804fc5f3d244e8e8ccd4032da6ee9d5b4f2a5f2da16",
+          "taille": 1739
+        },
+        {
+          "chemin": "banc/scnet_small_starrytong__scnet_checkpoint_musdb18.ckpt",
+          "url": "https://github.com/ZFTurbo/Music-Source-Separation-Training/releases/download/v.1.0.6/scnet_checkpoint_musdb18.ckpt",
+          "sha256": "1bc0d1abb20bfdf966dcd07637bafd03e4bc13653d09ef18bc9b3e342eafe2aa",
+          "taille": 42434986
+        }
+      ]
+    },
+    "mdx23c": {
+      "nom": "MDX23C 4 pistes",
+      "auteurs": [
+        "ZFTurbo"
+      ],
+      "famille": "mdx23c",
+      "statut": "gris",
+      "licence": {
+        "nom": "MIT",
+        "portee": "code",
+        "ecrite_par": "ZFTurbo",
+        "preuve": "https://github.com/ZFTurbo/Music-Source-Separation-Training/blob/main/LICENSE",
+        "relevee_le": "2026-12-30"
+      },
+      "reserve": {
+        "fr": "L'auteur a mis son code sous licence MIT, sans rien préciser pour les poids.",
+        "en": "The author released the code under the MIT licence and says nothing about the weights."
+      },
+      "fichiers": [
+        {
+          "chemin": "banc/mdx23c__config_musdb18_mdx23c.yaml",
+          "url": "https://github.com/ZFTurbo/Music-Source-Separation-Training/releases/download/v1.0.1/config_musdb18_mdx23c.yaml",
+          "sha256": "85b78dbaaa32ba1a72d98f3097c1ecc89d2888d066d3356e7a8e4bda1c3ac30f",
+          "taille": 1217
+        },
+        {
+          "chemin": "banc/mdx23c__model_mdx23c_ep_168_sdr_7.0207.ckpt",
+          "url": "https://github.com/ZFTurbo/Music-Source-Separation-Training/releases/download/v1.0.1/model_mdx23c_ep_168_sdr_7.0207.ckpt",
+          "sha256": "c1d31e3c47a98e8cdb12b3382a1a313c1a95c835da4310dd6350e7e1892f821c",
+          "taille": 448119834
+        }
+      ]
+    },
+    "bs_conformer_medium": {
+      "nom": "BS Conformer",
+      "auteurs": [
+        "ZFTurbo"
+      ],
+      "famille": "bs_conformer",
+      "statut": "gris",
+      "licence": {
+        "nom": "MIT",
+        "portee": "code",
+        "ecrite_par": "ZFTurbo",
+        "preuve": "https://github.com/ZFTurbo/Music-Source-Separation-Training/blob/main/LICENSE",
+        "relevee_le": "2026-12-30"
+      },
+      "reserve": {
+        "fr": "L'auteur a mis son code sous licence MIT, sans rien préciser pour les poids.",
+        "en": "The author released the code under the MIT licence and says nothing about the weights."
+      },
+      "fichiers": [
+        {
+          "chemin": "banc/bs_conformer_medium__config_musdb18_bs_conformer_infer.yaml",
+          "url": "https://github.com/ZFTurbo/Music-Source-Separation-Training/releases/download/v1.0.18/config_musdb18_bs_conformer_infer.yaml",
+          "sha256": "0097037c00f701f05017455eaeac78d718c50e62fb9def16e84826f8d0048bea",
+          "taille": 4516
+        },
+        {
+          "chemin": "banc/bs_conformer_medium__fused_model_bs_conformer_sdr_9.18.ckpt",
+          "url": "https://github.com/ZFTurbo/Music-Source-Separation-Training/releases/download/v1.0.18/fused_model_bs_conformer_sdr_9.18.ckpt",
+          "sha256": "d2daaccc2842c64e7e7538a88964148a51cd4f9694af1b57ed61805f7d02e62e",
+          "taille": 149464276
+        }
+      ]
+    },
+    "scnet_roformer": {
+      "nom": "SCNet Roformer",
+      "auteurs": [
+        "lucellent",
+        "ZFTurbo"
+      ],
+      "famille": "scnet_roformer",
+      "statut": "sur",
+      "licence": {
+        "nom": "MIT",
+        "portee": "poids",
+        "ecrite_par": "ZFTurbo",
+        "preuve": "https://github.com/ZFTurbo/Music-Source-Separation-Training/releases/tag/v1.0.24",
+        "relevee_le": "2026-12-30",
+        "citation": "Licence: MIT"
+      },
+      "fichiers": [
+        {
+          "chemin": "banc/scnet_roformer__scnet_roformer_fp16_musdb_moises_sdr_9.3759.yaml",
+          "url": "https://github.com/ZFTurbo/Music-Source-Separation-Training/releases/download/v1.0.24/scformer_fp16_musdb_moises_sdr_9.3759.yaml",
+          "sha256": "b266174fc1333a3335f9808293d896df8878e7a73c0435b8bd1ea85e8f77de17",
+          "taille": 3633
+        },
+        {
+          "chemin": "banc/scnet_roformer__scnet_roformer_fp16_musdb_moises_sdr_9.3759.ckpt",
+          "url": "https://github.com/ZFTurbo/Music-Source-Separation-Training/releases/download/v1.0.24/scformer_fp16_musdb_moises_sdr_9.3759.ckpt",
+          "sha256": "34e1d65708d77491012aeeda3c0a84a6e8da67bc967c75bc2fabcb7ed541f3cb",
+          "taille": 40268927
+        }
+      ]
+    }
+  }
+}

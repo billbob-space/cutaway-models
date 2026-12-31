@@ -1,0 +1,50 @@
+{
+  "format": 1,
+  "nom": "Liste d'essai",
+  "date": "2026-12-30",
+  "separations": {
+    "demo_basse": {
+      "nom": "Démo · basse",
+      "recette": "seul",
+      "poids": [
+        "demo_basse"
+      ],
+      "usages": [
+        {
+          "piste": "basse",
+          "sorties": [
+            "bass"
+          ]
+        }
+      ]
+    }
+  },
+  "poids": {
+    "demo_basse": {
+      "nom": "Démo · basse",
+      "famille": "scnet",
+      "statut": "sur",
+      "licence": {
+        "nom": "MIT",
+        "portee": "poids",
+        "ecrite_par": "Autrice Exemple",
+        "preuve": "https://example.org/demo/licence",
+        "relevee_le": "2026-12-30"
+      },
+      "fichiers": [
+        {
+          "chemin": "demo/demo.yaml",
+          "url": "https://example.org/demo/demo.yaml",
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "taille": 1500
+        },
+        {
+          "chemin": "demo/demo.ckpt",
+          "url": "https://example.org/demo/demo.ckpt",
+          "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "taille": 42000000
+        }
+      ]
+    }
+  }
+}
