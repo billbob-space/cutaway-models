@@ -1,27 +1,27 @@
 {
   "format": 1,
-  "nom": "Liste d'essai",
+  "name": "Test list",
   "date": "2026-12-30",
   "separations": {
-    "demo_basse": {
-      "nom": "Démo · basse",
-      "recette": "seul",
-      "poids": [
-        "demo_basse"
+    "demo_bass": {
+      "name": "Demo · bass",
+      "recipe": "single",
+      "weights": [
+        "demo_bass"
       ],
-      "usages": [
+      "uses": [
         {
-          "piste": "basse",
-          "sorties": [
+          "stem": "bass",
+          "outputs": [
             "bass"
           ]
         }
       ]
     }
   },
-  "poids": {
-    "demo_basse": {
-      "nom": [
+  "weights": {
+    "demo_bass": {
+      "name": [
         [
           [
             [
@@ -40,30 +40,30 @@
           ]
         ]
       ],
-      "auteurs": [
-        "Autrice Exemple"
+      "authors": [
+        "Example Author"
       ],
-      "famille": "scnet",
-      "statut": "sur",
-      "licence": {
-        "nom": "MIT",
-        "portee": "poids",
-        "ecrite_par": "Autrice Exemple",
-        "preuve": "https://example.org/demo/licence",
-        "relevee_le": "2026-12-30"
+      "family": "scnet",
+      "status": "safe",
+      "license": {
+        "name": "MIT",
+        "scope": "weights",
+        "written_by": "Example Author",
+        "evidence": "https://example.org/demo/licence",
+        "checked_on": "2026-12-30"
       },
-      "fichiers": [
+      "files": [
         {
-          "chemin": "demo/demo.yaml",
+          "path": "demo/demo.yaml",
           "url": "https://example.org/demo/demo.yaml",
           "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-          "taille": 1500
+          "size": 1500
         },
         {
-          "chemin": "demo/demo.ckpt",
+          "path": "demo/demo.ckpt",
           "url": "https://example.org/demo/demo.ckpt",
           "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
-          "taille": 42000000
+          "size": 42000000
         }
       ]
     }

@@ -1,8 +1,8 @@
-# Contrôle de chaque proposition, avec le script et la liste de la branche visée.
-# Limite : sur `pull_request`, GitHub exécute CE fichier tel que la proposition le contient. Une proposition qui touche `.github/` peut donc se
-# faire passer pour acceptée : la lire avant tout (CONTRIBUTING.md). En échange, elle n'a ni secret ni droit d'écriture : garder `pull_request`,
-# jamais la variante « target », qui donne les droits du dépôt.
-name: controle
+# Checks every proposal, with the script and the list of the target branch.
+# Limit: on `pull_request`, GitHub runs THIS file as the proposal contains it. A proposal that touches `.github/` can therefore pass itself
+# off as accepted: read it before anything else (CONTRIBUTING.md). In return, it has no secret and no write access: keep `pull_request`,
+# never the "target" variant, which gives the rights of the repository.
+name: check
 on:
   pull_request:
   push:
@@ -10,7 +10,7 @@ on:
 permissions:
   contents: read
 jobs:
-  liste:
+  list:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -18,13 +18,13 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1
         with:
           ref: ${{ github.event.pull_request.base.sha }}
-          path: en_place
+          path: current
           persist-credentials: false
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1
         with:
-          path: proposition
+          path: proposal
           persist-credentials: false
-      - run: python3 en_place/controle.py proposition/liste.json --avant en_place/liste.json
+      - run: python3 current/check.py proposal/models.json --before current/models.json
   tests:
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -32,5 +32,5 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1
         with:
           persist-credentials: false
-      - run: python3 controle.py liste.json
+      - run: python3 check.py models.json
       - run: python3 -m unittest discover -s tests

@@ -1,58 +1,56 @@
-# Format de la liste, version 1
+# List format, version 1
 
-*[English](FORMAT.en.md)*
-
-Un seul fichier JSON, en UTF-8. La liste officielle et celle que tu écris toi-même ont le même format. Exemple complet, avec un modèle inventé :
+A single JSON file, in UTF-8. The official list and one you write yourself share the same format. Complete example, with an invented model:
 
 ```json
 {
   "format": 1,
-  "nom": "Liste d'essai",
+  "name": "Test list",
   "date": "2026-12-30",
   "separations": {
-    "demo_basse": {
-      "nom": "Démo · basse",
-      "recette": "seul",
-      "poids": [
-        "demo_basse"
+    "demo_bass": {
+      "name": "Demo · bass",
+      "recipe": "single",
+      "weights": [
+        "demo_bass"
       ],
-      "usages": [
+      "uses": [
         {
-          "piste": "basse",
-          "sorties": [
+          "stem": "bass",
+          "outputs": [
             "bass"
           ]
         }
       ]
     }
   },
-  "poids": {
-    "demo_basse": {
-      "nom": "Démo · basse",
-      "auteurs": [
-        "Autrice Exemple"
+  "weights": {
+    "demo_bass": {
+      "name": "Demo · bass",
+      "authors": [
+        "Example Author"
       ],
-      "famille": "scnet",
-      "statut": "sur",
-      "licence": {
-        "nom": "MIT",
-        "portee": "poids",
-        "ecrite_par": "Autrice Exemple",
-        "preuve": "https://example.org/demo/licence",
-        "relevee_le": "2026-12-30"
+      "family": "scnet",
+      "status": "safe",
+      "license": {
+        "name": "MIT",
+        "scope": "weights",
+        "written_by": "Example Author",
+        "evidence": "https://example.org/demo/licence",
+        "checked_on": "2026-12-30"
       },
-      "fichiers": [
+      "files": [
         {
-          "chemin": "demo/demo.yaml",
+          "path": "demo/demo.yaml",
           "url": "https://example.org/demo/demo.yaml",
           "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-          "taille": 1500
+          "size": 1500
         },
         {
-          "chemin": "demo/demo.ckpt",
+          "path": "demo/demo.ckpt",
           "url": "https://example.org/demo/demo.ckpt",
           "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
-          "taille": 42000000
+          "size": 42000000
         }
       ]
     }
@@ -60,78 +58,78 @@ Un seul fichier JSON, en UTF-8. La liste officielle et celle que tu écris toi-m
 }
 ```
 
-## La liste
-| Champ | Contenu |
+## The list
+| Field | Content |
 |---|---|
 | `format` | `1` |
-| `nom` | Le nom de la source, montré dans l'app |
-| `date` | Date de la liste, AAAA-MM-JJ |
-| `separations` | Ce que l'app propose, par identifiant |
-| `poids` | Les modèles que ces séparations emploient, par identifiant |
+| `name` | Name of the source, shown in the app |
+| `date` | Date of the list, YYYY-MM-DD |
+| `separations` | What the app offers, by identifier |
+| `weights` | The models (weights) those separations use, by identifier |
 
-Un identifiant n'a que des minuscules sans accent, des chiffres et `_` (64 signes au plus). Garde-le d'une version à l'autre : l'app s'en sert pour reconnaître le modèle.
+An identifier has only unaccented lowercase letters, digits and `_` (64 characters at most). Keep it from one version to the next: the app uses it to recognize the model.
 
-## Une séparation
-| Champ | Contenu |
+## A separation
+| Field | Content |
 |---|---|
-| `nom` | Le nom montré dans le menu |
-| `recette` | `seul` : un poids, employé directement. `moyenne` : la moyenne du résultat d'au moins deux poids. L'app n'en connaît pas d'autre |
-| `poids` | Identifiants des poids employés |
-| `usages` | Pour chaque instrument : `piste` (`guitares`, `batterie`, `basse`, `voix` ou `autres`) et `sorties`, le ou les noms que la configuration du modèle donne à cet instrument |
+| `name` | Name shown in the menu |
+| `recipe` | Recipe. `single`: one model, used directly. `average`: the average of the results of at least two models. The app knows no other |
+| `weights` | Identifiers of the models used |
+| `uses` | For each instrument: `stem` (`guitars`, `drums`, `bass`, `vocals` or `other`) and `outputs`, the name or names the model's configuration gives to that instrument |
 
-## Un poids
-| Champ | Contenu | Liste officielle | Ta liste |
+## A model (`weights`)
+| Field | Content | Official list | Your list |
 |---|---|---|---|
-| `nom` | Nom du modèle | exigé | exigé |
-| `auteurs` | Les noms des auteurs | exigé | exigé |
-| `famille` | `bs_roformer`, `mel_band_roformer`, `scnet`, `mdx23c`, `bs_conformer` ou `scnet_roformer` | l'une de celles-ci | une autre est acceptée, mais l'app ne s'en servira pas |
-| `statut` | `sur` : l'auteur a écrit une licence pour les poids. `gris` : elle est incomplète | exigé | facultatif |
-| `licence` | Voir plus bas | exigé | facultatif : l'app écrit « Licence non précisée par la source » |
-| `reserve` | Ce qui manque à la licence, en français (`fr`) et en anglais (`en`) | exigé si `gris` | facultatif |
-| `fichiers` | Voir plus bas | exigé | exigé |
+| `name` | Name of the model | required | required |
+| `authors` | Names of the authors | required | required |
+| `family` | Family: `bs_roformer`, `mel_band_roformer`, `scnet`, `mdx23c`, `bs_conformer` or `scnet_roformer` | one of these | another one is accepted, but the app will not use it |
+| `status` | `safe`: the author wrote a license for the weights. `gray`: it is incomplete | required | optional |
+| `license` | See below | required | optional: the app says that the source gives no license |
+| `caveat` | What the license lacks, in French (`fr`) and English (`en`) | required if `gray` | optional |
+| `files` | Files, see below | required | required |
 
-### `licence`
-| Champ | Contenu |
+### `license`
+| Field | Content |
 |---|---|
-| `nom` | `MIT`, `CC BY 4.0`… |
-| `portee` | Ce que la licence couvre : `poids`, `modele_origine` (le modèle dont celui-ci est tiré) ou `code`. `sur` exige `poids` |
-| `ecrite_par` | Qui l'a écrite. `sur` exige l'un des `auteurs` |
-| `preuve` | L'adresse où on peut la lire |
-| `relevee_le` | Le jour où quelqu'un l'a lue à cette adresse, AAAA-MM-JJ |
-| `citation` | Facultatif : les mots exacts de l'auteur |
+| `name` | `MIT`, `CC BY 4.0`… |
+| `scope` | What the license covers: `weights`, `original_model` (the model this one comes from) or `code`. `safe` requires `weights` |
+| `written_by` | Who wrote it. `safe` requires one of the `authors` |
+| `evidence` | Proof: the address where it can be read |
+| `checked_on` | The day someone read it at that address, YYYY-MM-DD |
+| `quote` | Optional: the author's exact words |
 
-### `fichiers`
-| Champ | Contenu |
+### `files`
+| Field | Content |
 |---|---|
-| `chemin` | Où l'app range le fichier, dans son propre dossier. Il ne change pas quand l'adresse change. Types permis : `.ckpt`, `.pth`, `.bin`, `.safetensors`, `.yaml` |
-| `url` | Adresse `https` d'un site public, sans mot de passe ni port |
-| `sha256` | Empreinte du fichier, 64 chiffres hexadécimaux en minuscules (`shasum -a 256 fichier`) |
-| `taille` | Nombre exact d'octets |
+| `path` | Where the app stores the file, inside its own folder. It does not change when the address does. Types allowed: `.ckpt`, `.pth`, `.bin`, `.safetensors`, `.yaml` |
+| `url` | `https` address of a public site, with no password or port |
+| `sha256` | Checksum of the file, 64 lowercase hexadecimal digits (`shasum -a 256 file`) |
+| `size` | Exact number of bytes |
 
-## Limites
-Au plus 1 Mio pour la liste, 8 niveaux d'objets et de tableaux, 500 séparations, 500 poids, 20 fichiers par poids, 600 caractères par texte.
-Un champ inconnu fait refuser la liste : un nouveau champ demande une nouvelle version du format, dans un autre fichier. Les anciennes versions de l'app gardent ainsi le leur.
+## Limits
+At most 1 MiB for the list, 8 levels of objects and arrays, 500 separations, 500 models, 20 files per model, 600 characters per text.
+An unknown field makes the list refused: a new field needs a new version of the format, in another file. Older versions of the app thus keep theirs.
 
-La liste ne contient que des données. L'app refuse aussi un fichier de modèle qui contient du code.
+The list holds data only. The app also refuses a model file that contains code.
 
-## Refus
-| Code | Ce qui ne va pas |
+## Refusals
+| Code | What is wrong |
 |---|---|
-| `adresse` | Adresse qui n'est pas en `https`, ou qui ne mène pas à un site public |
-| `champ_inconnu` | Champ qui n'existe pas dans ce format |
-| `champ_manquant` | Champ exigé et absent |
-| `chemin` | `chemin` absolu, avec `..`, ou d'un type de fichier non permis |
-| `doublon` | Même identifiant, même fichier, même adresse ou même empreinte deux fois |
-| `empreinte` | Empreinte SHA-256 absente ou mal écrite |
-| `famille_inconnue` | Famille que l'app ne sait pas faire tourner (liste officielle) |
-| `format_inconnu` | `format` n'est pas `1` |
-| `gris_nouveau` | Nouveau modèle `gris`, ou modèle `gris` changé autrement que par l'adresse de ses fichiers (liste officielle) |
-| `illisible` | Pas du JSON valide en UTF-8 |
-| `licence_absente` | Pas de licence, ou licence sans auteur, sans preuve ou sans date (liste officielle) |
-| `licence_hors_poids` | Modèle `sur` dont la licence ne couvre pas les poids (liste officielle) |
-| `licence_pas_de_l_auteur` | Modèle `sur` dont la licence est écrite par quelqu'un d'autre que ses auteurs (liste officielle) |
-| `poids_inconnu` | Séparation qui emploie un poids non décrit |
-| `poids_inutile` | Poids qu'aucune séparation n'emploie (liste officielle) |
-| `trop_grande` | Liste, ou nombre d'entrées, au-delà des limites |
-| `trop_profonde` | Trop d'objets et de tableaux imbriqués |
-| `valeur` | Valeur d'un mauvais type, hors des valeurs permises, ou texte avec des signes invisibles |
+| `bad_url` | Address not in `https`, or not leading to a public site |
+| `unknown_field` | Field that does not exist in this format |
+| `missing_field` | Required field missing |
+| `bad_path` | `path` absolute, containing `..`, or of a file type not allowed |
+| `duplicate` | Same identifier, file, address or checksum twice |
+| `bad_checksum` | SHA-256 checksum missing or badly written |
+| `unknown_family` | Family the app cannot run (official list) |
+| `unknown_format` | `format` is not `1` |
+| `new_gray` | New `gray` model, or `gray` model changed in anything but the address of its files (official list) |
+| `unreadable` | Not valid JSON in UTF-8 |
+| `missing_license` | No license, or one without an author, proof or date (official list) |
+| `license_not_for_weights` | `safe` model whose license does not cover the weights (official list) |
+| `license_not_by_author` | `safe` model whose license was written by someone other than its authors (official list) |
+| `unknown_weights` | Separation using a model that is not described |
+| `unused_weights` | Model that no separation uses (official list) |
+| `too_large` | List, or number of entries, beyond the limits |
+| `too_deep` | Too many nested objects and arrays |
+| `bad_value` | Value of the wrong type, not among those allowed, or text with invisible characters |

@@ -1,0 +1,53 @@
+{
+  "format": 1,
+  "name": "Test list",
+  "date": "2026-12-30",
+  "separations": {
+    "demo_bass": {
+      "name": "Demo · bass",
+      "recipe": "single",
+      "weights": [
+        "demo_bass"
+      ],
+      "uses": [
+        {
+          "stem": "bass",
+          "outputs": [
+            "bass"
+          ]
+        }
+      ]
+    }
+  },
+  "weights": {
+    "demo_bass": {
+      "name": "Demo · bass",
+      "authors": [
+        "Example Author"
+      ],
+      "family": "scnet",
+      "status": "safe",
+      "license": {
+        "name": "MIT",
+        "scope": "code",
+        "written_by": "Example Author",
+        "evidence": "https://example.org/demo/licence",
+        "checked_on": "2026-12-30"
+      },
+      "files": [
+        {
+          "path": "demo/demo.yaml",
+          "url": "https://example.org/demo/demo.yaml",
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "size": 1500
+        },
+        {
+          "path": "demo/demo.ckpt",
+          "url": "https://example.org/demo/demo.ckpt",
+          "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "size": 42000000
+        }
+      ]
+    }
+  }
+}
