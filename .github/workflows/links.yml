@@ -16,3 +16,4 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 links.py models.json
+      - run: python3 links.py models-additional.json

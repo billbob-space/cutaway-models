@@ -1,0 +1,109 @@
+{
+  "format": 1,
+  "name": "Additional models",
+  "date": "2027-01-02",
+  "separations": {
+    "scnet_xl_ihf": {
+      "name": "SCNet XL IHF",
+      "recipe": "single",
+      "weights": [
+        "scnet_xl_ihf"
+      ],
+      "uses": [
+        {
+          "stem": "bass",
+          "outputs": [
+            "bass"
+          ]
+        },
+        {
+          "stem": "drums",
+          "outputs": [
+            "drums"
+          ]
+        },
+        {
+          "stem": "vocals",
+          "outputs": [
+            "vocals"
+          ]
+        }
+      ]
+    },
+    "melband_kimberley": {
+      "name": "Mel-Band RoFormer vocals (Kimberley Jensen)",
+      "recipe": "single",
+      "weights": [
+        "melband_kimberley"
+      ],
+      "uses": [
+        {
+          "stem": "vocals",
+          "outputs": [
+            "vocals"
+          ]
+        }
+      ]
+    }
+  },
+  "weights": {
+    "scnet_xl_ihf": {
+      "name": "SCNet XL IHF",
+      "authors": [
+        "ZFTurbo"
+      ],
+      "family": "scnet",
+      "status": "safe",
+      "license": {
+        "name": "MIT",
+        "scope": "weights",
+        "written_by": "ZFTurbo",
+        "evidence": "https://github.com/ZFTurbo/Music-Source-Separation-Training/issues/264",
+        "checked_on": "2026-12-30"
+      },
+      "files": [
+        {
+          "path": "scnet_xl_ihf/config_musdb18_scnet_xl_more_wide_v5.yaml",
+          "url": "https://github.com/ZFTurbo/Music-Source-Separation-Training/releases/download/v1.0.15/config_musdb18_scnet_xl_more_wide_v5.yaml",
+          "sha256": "54ddcb8aeeae85c8d0e148741e7d87b0fbd38bd21cffa5d59ba124fe1e672f40",
+          "size": 5906
+        },
+        {
+          "path": "scnet_xl_ihf/model_scnet_ep_36_sdr_10.0891.ckpt",
+          "url": "https://github.com/ZFTurbo/Music-Source-Separation-Training/releases/download/v1.0.15/model_scnet_ep_36_sdr_10.0891.ckpt",
+          "sha256": "ac25975f0f5704f3d1a3c3c251505b7a0f417a22eafe82773440ee4f7e14b74f",
+          "size": 214063778
+        }
+      ]
+    },
+    "melband_kimberley": {
+      "name": "Mel-Band RoFormer vocals (Kimberley Jensen)",
+      "authors": [
+        "Kimberley Jensen"
+      ],
+      "family": "mel_band_roformer",
+      "status": "safe",
+      "license": {
+        "name": "MIT",
+        "scope": "weights",
+        "written_by": "Kimberley Jensen",
+        "evidence": "https://huggingface.co/KimberleyJSN/melbandroformer",
+        "checked_on": "2026-12-30"
+      },
+      "files": [
+        {
+          "path": "melband_kimberley/config_vocals_mel_band_roformer_kj.yaml",
+          "url": "https://raw.githubusercontent.com/ZFTurbo/Music-Source-Separation-Training/main/configs/KimberleyJensen/config_vocals_mel_band_roformer_kj.yaml",
+          "sha256": "f63f38eb1e6e40a7db0dade714a5ae257555dd8748f4e774eae8679275a81926",
+          "size": 1721
+        },
+        {
+          "path": "melband_kimberley/MelBandRoformer.ckpt",
+          "url": "https://huggingface.co/KimberleyJSN/melbandroformer/resolve/ac9b0614ab3cd7f77219e18ba494dfd93956c348/MelBandRoformer.ckpt",
+          "sha256": "87201f4d31afb5bc79993230fc49446918425574db48c01c405e44f365c7559e",
+          "size": 913106900
+        }
+      ]
+    }
+  }
+}

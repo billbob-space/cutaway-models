@@ -33,4 +33,5 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 check.py models.json
+      - run: python3 check.py models-additional.json
       - run: python3 -m unittest discover -s tests
